@@ -1,0 +1,39 @@
+.step{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ccc;
+    display: inline-block;
+    padding: 10px;
+    margin: 10px;
+}
+
+.step.active{
+    background-color: blue;
+    color: #fff;
+}
+.form-step{
+    margin: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.form-step input{
+    margin: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+ .form-step p .error {
+    border-color: red !important;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
+  }
+  
+  .form-step .error {
+    color: red;
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+  }

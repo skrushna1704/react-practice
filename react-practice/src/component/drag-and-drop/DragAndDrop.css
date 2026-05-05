@@ -1,0 +1,494 @@
+/* Drag and Drop Component Styles */
+
+.drag-drop-container {
+  padding: 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.drag-drop-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 24px;
+  text-align: center;
+  color: #1f2937;
+}
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.draggable-item {
+  padding: 16px;
+  background-color: white;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  cursor: move;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.draggable-item:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.draggable-item.dragging {
+  opacity: 0.8;
+  transform: scale(1.05);
+  border-style: solid;
+  border-color: #3b82f6;
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+}
+
+.draggable-item.drag-over {
+  border-color: #10b981;
+  background-color: #ecfdf5;
+  transform: scale(1.02);
+  box-shadow: 0 5px 15px rgba(16, 185, 129, 0.2);
+}
+
+.draggable-item.drag-over {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px rgba(59, 130, 246, 0.2);
+}
+
+.draggable-item.disabled {
+  pointer-events: none;
+}
+
+.item-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.item-text {
+  font-weight: 500;
+  color: #374151;
+}
+
+.item-number {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Kanban Board Styles */
+.kanban-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.kanban-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 32px;
+  text-align: center;
+  color: #1f2937;
+}
+
+.kanban-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .kanban-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.kanban-column {
+  padding: 16px;
+  border-radius: 8px;
+  border: 2px solid;
+  transition: all 0.2s ease;
+  min-height: 300px;
+}
+
+.kanban-column.todo {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.kanban-column.in-progress {
+  background-color: #fffbeb;
+  border-color: #fed7aa;
+}
+
+.kanban-column.done {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.kanban-column.drag-over {
+  border-style: dashed;
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  transform: scale(1.02);
+}
+
+.kanban-column-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-align: center;
+  color: #374151;
+}
+
+.kanban-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kanban-item {
+  padding: 12px;
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  cursor: move;
+  transition: all 0.2s ease;
+}
+
+.kanban-item:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.kanban-item.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+.empty-column {
+  text-align: center;
+  color: #6b7280;
+  padding: 32px 16px;
+}
+
+/* Priority Task List Styles */
+.priority-container {
+  padding: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.priority-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 24px;
+  color: #1f2937;
+}
+
+.priority-item {
+  padding: 16px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  cursor: move;
+  transition: all 0.2s ease;
+  margin-bottom: 8px;
+}
+
+.priority-item:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.priority-item.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+  border-style: dashed;
+  border-color: #9ca3af;
+}
+
+.priority-item.drag-over {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px rgba(59, 130, 246, 0.2);
+}
+
+.priority-item.priority-1 {
+  background-color: #fef2f2;
+}
+
+.priority-item.priority-2 {
+  background-color: #fffbeb;
+}
+
+.priority-item.priority-3 {
+  background-color: #f0fdf4;
+}
+
+.priority-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.priority-text {
+  font-weight: 500;
+  color: #374151;
+}
+
+.priority-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.priority-badge.priority-1 {
+  background-color: #fecaca;
+  color: #991b1b;
+}
+
+.priority-badge.priority-2 {
+  background-color: #fed7aa;
+  color: #92400e;
+}
+
+.priority-badge.priority-3 {
+  background-color: #bbf7d0;
+  color: #166534;
+}
+
+.priority-number {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Performance Info Styles */
+.performance-info {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+}
+
+.performance-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+.performance-list {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.performance-list li {
+  margin-bottom: 4px;
+}
+
+/* Loading Indicator */
+.loading-indicator {
+  margin-top: 16px;
+  padding: 12px;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.loading-text {
+  color: #1d4ed8;
+  font-size: 14px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.draggable-item,
+.kanban-item,
+.priority-item {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .drag-drop-container,
+  .kanban-container,
+  .priority-container {
+    padding: 16px;
+  }
+  
+  .drag-drop-title,
+  .kanban-title,
+  .priority-title {
+    font-size: 20px;
+  }
+  
+  .item-content,
+  .priority-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+} 
+
+/* Task Board Styles */
+
+.task-board-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.task-board-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 32px;
+  text-align: center;
+  color: #1f2937;
+}
+
+.task-board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .task-board {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.task-column {
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid;
+  transition: all 0.2s ease;
+  min-height: 400px;
+  background-color: #f9fafb;
+}
+
+.task-column.todo {
+  border-color: #fecaca;
+  background-color: #fef2f2;
+}
+
+.task-column.in-progress {
+  border-color: #fed7aa;
+  background-color: #fffbeb;
+}
+
+.task-column.completed {
+  border-color: #bbf7d0;
+  background-color: #f0fdf4;
+}
+
+.task-column:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.column-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #374151;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  padding: 16px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: move;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  font-weight: 500;
+  color: #374151;
+}
+
+.task-item:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.task-item.dragging {
+  opacity: 0.6;
+  transform: scale(0.95);
+  border-style: dashed;
+  border-color: #3b82f6;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+}
+
+.empty-column {
+  text-align: center;
+  color: #6b7280;
+  padding: 40px 20px;
+  font-style: italic;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  border: 2px dashed #d1d5db;
+}
+
+/* Drag and Drop Visual Feedback */
+.task-column.drag-over {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-item {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .task-board-container {
+    padding: 16px;
+  }
+  
+  .task-board-title {
+    font-size: 24px;
+  }
+  
+  .task-column {
+    min-height: 300px;
+  }
+} 
